@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>TaskBoard - Nouvelle tâche</title>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body>
+    <ui:include src="/WEB-INF/header.xhtml"/>
+
+    <main>
+        <div class="form-box">
+            <h2>Nouvelle tâche</h2>
+            <h:form id="taskForm">
+                <div class="field">
+                    <h:outputLabel for="name" value="Nom"/>
+                    <h:inputText id="name" value="#{newTask.name}"/>
+                    <h:message for="name" styleClass="error"/>
+                </div>
+
+                <div class="field">
+                    <h:outputLabel for="description" value="Description"/>
+                    <h:inputTextarea id="description" value="#{newTask.description}"/>
+                    <h:message for="description" styleClass="error"/>
+                </div>
+
+                <div class="field">
+                    <h:outputLabel for="status" value="Statut"/>
+                    <h:selectOneMenu id="status" value="#{newTask.status}">
+                        <f:selectItems value="#{newTask.statuses}" var="s" itemValue="#{s}" itemLabel="#{s}"/>
+                    </h:selectOneMenu>
+                    <h:message for="status" styleClass="error"/>
+                </div>
+
+                <div class="buttons">
+                    <h:commandButton value="Créer" action="#{newTask.create}" styleClass="btn"/>
+                    <h:button value="Annuler" outcome="tasks" styleClass="btn secondary"/>
+                </div>
+            </h:form>
+        </div>
+    </main>
+
+    <ui:include src="/WEB-INF/footer.xhtml"/>
+</h:body>
+</html>
