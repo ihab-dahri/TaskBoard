@@ -1,0 +1,5 @@
+1,Préparer le TP Faces,Lire le cours et installer GlassFish,DONE
+2,Créer le modèle,Écrire les classes Task et TaskRepository,DOING
+3,Page d'accueil,Afficher les tâches en trois colonnes,TODO
+4,Formulaire de création,Ajouter une tâche avec validation,TODO
+5,Page de détail,Modifier ou supprimer une tâche,TODO

@@ -1,4 +1,4 @@
-package main.java.fr.univrouen.taskboard;
+package fr.univrouen.taskboard;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.faces.annotation.FacesConfig;
