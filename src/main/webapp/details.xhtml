@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<f:metadata>
+    <f:viewParam name="id" value="#{detailedTask.id}"/>
+    <f:viewAction action="#{detailedTask.onload}"/>
+</f:metadata>
+<h:head>
+    <title>TaskBoard - Détail de la tâche</title>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body>
+    <ui:include src="/WEB-INF/header.xhtml"/>
+
+    <main>
+        <div class="form-box">
+            <h:panelGroup rendered="#{not detailedTask.found}">
+                <h2>Tâche introuvable</h2>
+                <p class="error">Aucune tâche ne correspond à cet identifiant.</p>
+                <h:button value="Retour à l'accueil" outcome="tasks" styleClass="btn secondary"/>
+            </h:panelGroup>
+
+            <h:panelGroup rendered="#{detailedTask.found}">
+                <h2>Tâche n°#{detailedTask.id}</h2>
+                <h:form id="detailForm">
+                    <div class="field">
+                        <h:outputLabel for="name" value="Nom"/>
+                        <h:inputText id="name" value="#{detailedTask.name}"/>
+                        <h:message for="name" styleClass="error"/>
+                    </div>
+
+                    <div class="field">
+                        <h:outputLabel for="description" value="Description"/>
+                        <h:inputTextarea id="description" value="#{detailedTask.description}"/>
+                        <h:message for="description" styleClass="error"/>
+                    </div>
+
+                    <div class="field">
+                        <h:outputLabel for="status" value="Statut"/>
+                        <h:selectOneMenu id="status" value="#{detailedTask.status}">
+                            <f:selectItems value="#{detailedTask.statuses}" var="s" itemValue="#{s}" itemLabel="#{s}"/>
+                        </h:selectOneMenu>
+                        <h:message for="status" styleClass="error"/>
+                    </div>
+                                        <div class="field">
+                        <h:outputLabel for="dueDate" value="Date d'échéance (jj/mm/aaaa)"/>
+                        <h:inputText id="dueDate" value="#{detailedTask.dueDate}"
+                                     converterMessage="Date invalide, format attendu : jj/mm/aaaa.">
+                            <f:convertDateTime type="localDate" pattern="dd/MM/yyyy"/>
+                        </h:inputText>
+                        <h:message for="dueDate" styleClass="error"/>
+                    </div>
+
+                    <div class="buttons">
+                        <h:commandButton value="Enregistrer" action="#{detailedTask.update}" styleClass="btn"/>
+                        <h:commandButton value="Supprimer" action="#{detailedTask.delete}" immediate="true"
+                                         styleClass="btn danger"
+                                         onclick="return confirm('Supprimer cette tâche ?');"/>
+                        <h:button value="Annuler" outcome="tasks" styleClass="btn secondary"/>
+                    </div>
+                </h:form>
+            </h:panelGroup>
+        </div>
+    </main>
+
+    <ui:include src="/WEB-INF/footer.xhtml"/>
+</h:body>
+</html>

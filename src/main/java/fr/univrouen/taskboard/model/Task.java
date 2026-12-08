@@ -1,6 +1,7 @@
 package fr.univrouen.taskboard.model;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
 public class Task implements Serializable {
 
@@ -12,15 +13,17 @@ public class Task implements Serializable {
     private String name;
     private String description;
     private Status status;
+    private LocalDate dueDate;
 
     public Task() {
     }
 
-    public Task(int id, String name, String description, Status status) {
+    public Task(int id, String name, String description, Status status, LocalDate dueDate) {
         this.id = id;
         this.name = name;
         this.description = description;
         this.status = status;
+        this.dueDate = dueDate;
     }
 
     public int getId() {
@@ -53,5 +56,13 @@ public class Task implements Serializable {
 
     public void setStatus(Status status) {
         this.status = status;
+    }
+
+    public LocalDate getDueDate() {
+        return dueDate;
+    }
+
+    public void setDueDate(LocalDate dueDate) {
+        this.dueDate = dueDate;
     }
 }

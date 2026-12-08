@@ -1,5 +1,5 @@
 package fr.univrouen.taskboard.model;
-
+import java.time.LocalDate;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.faces.context.FacesContext;
@@ -8,6 +8,7 @@ import jakarta.servlet.ServletContext;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -25,11 +26,15 @@ public class TaskRepository {
         String path = context.getRealPath("/WEB-INF/tasks.txt");
         try {
             for (String line : Files.readAllLines(Path.of(path))) {
-                String[] parts = line.split(",");
-                if (parts.length == 4) {
+                String[] parts = line.split(",", -1);
+                if (parts.length >= 4) {
                     int id = Integer.parseInt(parts[0].trim());
                     Task.Status status = Task.Status.valueOf(parts[3].trim());
-                    tasks.put(id, new Task(id, parts[1].trim(), parts[2].trim(), status));
+                    LocalDate dueDate = null;
+                    if (parts.length >= 5 && !parts[4].isBlank()) {
+                        dueDate = LocalDate.parse(parts[4].trim());
+                    }
+                    tasks.put(id, new Task(id, parts[1].trim(), parts[2].trim(), status, dueDate));
                     nextId = Math.max(nextId, id + 1);
                 }
             }

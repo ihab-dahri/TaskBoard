@@ -33,6 +33,15 @@
                     </h:selectOneMenu>
                     <h:message for="status" styleClass="error"/>
                 </div>
+                                <div class="field">
+                    <h:outputLabel for="dueDate" value="Date d'échéance (jj/mm/aaaa)"/>
+                    <h:inputText id="dueDate" value="#{newTask.dueDate}"
+                                 validator="#{newTask.validateDueDate}"
+                                 converterMessage="Date invalide, format attendu : jj/mm/aaaa.">
+                        <f:convertDateTime type="localDate" pattern="dd/MM/yyyy"/>
+                    </h:inputText>
+                    <h:message for="dueDate" styleClass="error"/>
+                </div>
 
                 <div class="buttons">
                     <h:commandButton value="Créer" action="#{newTask.create}" styleClass="btn"/>
