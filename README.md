@@ -1,19 +1,12 @@
+Ihab Dahri
+
 # TaskBoard
 
-Auteur:Ihab Dahri
+Application de gestion de tâches réalisée avec Jakarta Faces.
 
-Une to-do list faite avec Jakarta Faces. Les tâches sont rangées en trois colonnes
-(à faire, en cours, terminées). On peut en créer, les modifier et les supprimer.
-J'ai aussi ajouté une date d'échéance : les tâches en retard s'affichent en rouge.
+Les tâches sont affichées en trois colonnes selon leur statut : à faire, en cours et
+terminées. On peut créer une tâche, l'ouvrir pour la modifier ou la supprimer.
+Les saisies sont vérifiées, et les erreurs s'affichent à côté du champ concerné.
 
-Il n'y a pas de servlet à écrire, c'est FacesServlet qui fait le contrôleur. Chaque page
-a son backing bean (TaskListBean, NewTaskBean, DetailTaskBean) et les tâches sont gérées
-par TaskRepository. Au démarrage elles sont lues depuis WEB-INF/tasks.txt, et elles y
-sont sauvegardées quand l'application s'arrête.
-
-Pour lancer le projet (Java 17, Maven, GlassFish 7) :
-
-    mvn clean package
-    asadmin deploy --force=true target/taskboard.war
-
-Puis aller sur http://localhost:8080/taskboard/
+Chaque page est liée à un backing bean, et les tâches sont gérées en mémoire par un
+bean CDI. Elles sont chargées depuis un fichier texte au démarrage de l'application.
